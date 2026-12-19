@@ -14,7 +14,7 @@
   gtag('config','AW-11118369407');
 </script>
 <title>Pizzaria Sabor D'Italia — Guarapuava | Mais de 70 sabores, duas massas</title>
-<meta name="description" content="Pizzaria em Guarapuava desde 2015: mais de 70 sabores, duas massas (italiana 00 de fermentação longa e tradicional fresca), rodízio de quarta a sábado e delivery pelo cardápio próprio.">
+<meta name="description" content="Pizzaria em Guarapuava desde 2015: mais de 70 sabores, duas massas (italiana 00 de fermentação longa e tradicional fresca), rodízio de pizza no salão e delivery pelo cardápio próprio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:wght@700&family=Nunito:ital,wght@0,400;0,700;0,800;1,400&display=swap" rel="stylesheet">
@@ -53,7 +53,8 @@
     --max:1100px; --raio:14px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  @media(max-width:760px){html{scroll-padding-top:84px}} /* a ancora (#rodizio do anuncio) para abaixo do cabecalho fixo */
   body{font-family:'Nunito',system-ui,sans-serif;color:var(--tinta);background:var(--branco);line-height:1.6}
   img{max-width:100%;display:block}
   a{color:var(--verde-escuro)}
@@ -168,6 +169,9 @@
   .rodizio h2{font-size:clamp(2.6rem,6vw,4rem);margin:.2rem 0 1.1rem;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.25)}
   .rodizio .preco-tag{display:inline-block;background:var(--amarelo);color:var(--tinta);font-weight:800;font-size:clamp(1.35rem,3vw,1.8rem);padding:.6rem 1.3rem;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.28);transform:rotate(-1.5deg)}
   .rodizio .quando{font-size:1.15rem;font-weight:800;margin-top:.8rem}
+  .rodizio .quando+.quando{margin-top:.35rem}
+  .rodizio .quando .exceto{font-weight:400;font-size:.95rem;opacity:.9}
+  /* bloco com data-ate="AAAA-MM-DDT00:00:00-03:00" some sozinho quando a hora passa (script logo depois da secao) */
   .rodizio ul{list-style:none;margin:1.3rem auto 1.6rem;max-width:820px;text-align:left;font-size:1.05rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.55rem 1.5rem}
   .rodizio li{padding-left:1.4rem;position:relative}
   .rodizio li::before{content:"✦";position:absolute;left:0;color:var(--amarelo)}
@@ -379,25 +383,26 @@
 
 <section class="rodizio" id="rodizio">
   <div class="wrap reveal">
-    <h2 class="display">Rodízio de quarta a sábado</h2>
+    <h2 class="display">Rodízio de pizza</h2>
     <p><span class="preco-tag">R$ 69,90 por pessoa</span></p>
-    <p class="quando">das 19h às 22h30</p>
+    <p class="quando" data-ate="2026-12-31T00:00:00-03:00">Até 30/12: de quarta a sábado, das 19h às 22h30 <span class="exceto">(24 e 25/12 sem rodízio)</span></p>
+    <p class="quando">A partir de 02/01: sextas e sábados, das 19h às 22h30</p>
     <ul>
       <li>Das salgadas às doces, à vontade</li>
       <li>Calzone, lasanha e stick</li>
       <li>Batata frita e polenta frita</li>
       <li>Panqueca doce e sorvete</li>
-      <li class="full"><strong>Na quarta e na quinta:</strong> quem está no rodízio bebe <strong>chopp e caipirinha em dobro</strong></li>
     </ul>
     <a class="btn btn-ghost" href="https://wa.me/5542991580707">Reservar pelo WhatsApp</a>
-    <div class="promo-extra">
-      <h3>🎂 Quinta do aniversariante</h3>
-      <p>Fez aniversário no mês? <strong>Junta 4 amigos no rodízio e o teu sai de graça</strong> — toda quinta.</p>
-      <p class="mini">Vale pro aniversariante do mês (documento com foto) · a cada 4 rodízios inteiros pagos na mesa, um aniversariante não paga · bebidas à parte.</p>
+    <div class="promo-extra" data-ate="2027-02-01T00:00:00-03:00">
+      <h3>🍺 Happy hour</h3>
+      <p>Todos os dias, das 18h às 20h: <strong>chopp 300 ml a R$ 5,99</strong> pra toda a mesa, no rodízio ou no à la carte.</p>
+      <p class="mini">Só no salão, não vale no delivery · até 31/01/2027.</p>
     </div>
-    <p class="selo-data">Valores e promoções vigentes em novembro de 2026.</p>
+    <p class="selo-data">Valores, dias e promoções vigentes em dezembro de 2026 e janeiro de 2027.</p>
   </div>
 </section>
+<script>(function(){var t=Date.now(),l=document.querySelectorAll('[data-ate]');for(var i=0;i<l.length;i++){if(t>=Date.parse(l[i].getAttribute('data-ate')))l[i].parentNode.removeChild(l[i]);}})();</script>
 
 <section class="sobre" id="sobre">
   <div class="wrap reveal">
@@ -425,7 +430,7 @@
       <h2 class="display" style="font-size:clamp(2rem,4vw,2.9rem);margin-top:.6rem">Venha conhecer nosso espaço ou peça em casa</h2>
       <dl>
         <div><dt>Endereço</dt><dd>Rua Azevedo Portugal, 1599 — Guarapuava-PR · CEP 85010-200</dd></div>
-        <div><dt>Horário</dt><dd>Todos os dias, das 18h às 23h30 <em>(segunda até 23h)</em></dd></div>
+        <div><dt>Horário</dt><dd>Todos os dias, das 18h às 23h30 <em>(segunda até 23h)</em><span data-ate="2027-01-02T00:00:00-03:00"> · <strong>fechado em 24/12, 31/12 e 01/01</strong></span></dd></div>
         <div><dt>Telefone</dt><dd><a href="tel:+554236230707">(42) 3623-0707</a> &nbsp;/&nbsp; <a href="tel:+554230360707">(42) 3036-0707</a></dd></div>
         <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5542991580707">(42) 99158-0707</a></dd></div>
       </dl>
@@ -436,6 +441,7 @@
     </div>
   </div>
 </section>
+<script>(function(){var t=Date.now(),l=document.querySelectorAll('[data-ate]');for(var i=0;i<l.length;i++){if(t>=Date.parse(l[i].getAttribute('data-ate')))l[i].parentNode.removeChild(l[i]);}})();</script>
 
 <footer>
   <div class="wrap">
